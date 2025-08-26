@@ -1,14 +1,14 @@
 "use client"
 import { useState } from "react";
-import { Header } from "./components/Header";
-import { ArticleCard } from "./components/ArticleCard";
-import { ArticleDetail } from "./components/ArticleDetail";
-import { NotesSection } from "./components/NotesSection";
-import { AuthModal } from "./components/AuthModal";
-import { ProfilePage } from "./components/ProfilePage";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs";
-import { Input } from "./components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./components/ui/select";
+import { Header } from "@/components/Header";
+import { ArticleCard } from "@/components/ArticleCard";
+import { ArticleDetail } from "@/components/ArticleDetail";
+import { NotesSection } from "@/components/NotesSection";
+import { AuthModal } from "@/components/AuthModal";
+import { ProfilePage } from "@/components/ProfilePage";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Search, Filter } from "lucide-react";
 
 // Mock data
