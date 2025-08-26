@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { Header } from "@/components/Header";
 import { ArticleCard } from "@/components/ArticleCard";
-import { ArticleDetail } from "@/components/ArticleDetail";
 import { NotesSection } from "@/components/NotesSection";
 import { AuthModal } from "@/components/AuthModal";
 import { ProfilePage } from "@/components/ProfilePage";
@@ -73,8 +72,7 @@ interface User {
 }
 
 export default function App() {
-  const [currentView, setCurrentView] = useState<"articles" | "article-detail" | "notes" | "profile">("articles");
-  const [selectedArticle, setSelectedArticle] = useState<string | null>(null);
+  const [currentView, setCurrentView] = useState<"articles" | "notes" | "profile">("articles");
   const [isAuthenticated, setIsAuthenticated] = useState(true);
   const [user, setUser] = useState<User | null>({
     name: "John Doe",
@@ -99,50 +97,6 @@ export default function App() {
     setIsAuthenticated(true);
     setUser(userData);
     setShowAuthModal(false);
-  };
-
-  const handleReadMore = (articleId: string) => {
-    setSelectedArticle(articleId);
-    setCurrentView("article-detail");
-  };
-
-  const handleNavigateToArticle = (articleId: string) => {
-    setSelectedArticle(articleId);
-    // Stay in article-detail view
-  };
-
-  const getCurrentArticleIndex = () => {
-    return filteredArticles.findIndex(article => article.id === selectedArticle);
-  };
-
-  const getPreviousArticle = () => {
-    const currentIndex = getCurrentArticleIndex();
-    if (currentIndex > 0) {
-      return filteredArticles[currentIndex - 1];
-    }
-    return null;
-  };
-
-  const getNextArticle = () => {
-    const currentIndex = getCurrentArticleIndex();
-    if (currentIndex < filteredArticles.length - 1) {
-      return filteredArticles[currentIndex + 1];
-    }
-    return null;
-  };
-
-  const handlePreviousArticle = () => {
-    const previousArticle = getPreviousArticle();
-    if (previousArticle) {
-      handleNavigateToArticle(previousArticle.id);
-    }
-  };
-
-  const handleNextArticle = () => {
-    const nextArticle = getNextArticle();
-    if (nextArticle) {
-      handleNavigateToArticle(nextArticle.id);
-    }
   };
 
   const handleBookmark = (articleId: string) => {
@@ -178,9 +132,6 @@ export default function App() {
 
   const handleNavigate = (view: "articles" | "notes" | "profile") => {
     setCurrentView(view);
-    if (view === "articles") {
-      setSelectedArticle(null);
-    }
   };
 
   const filteredArticles = articles.filter(article => {
@@ -189,10 +140,6 @@ export default function App() {
     const matchesCategory = categoryFilter === "all" || article.category.toLowerCase() === categoryFilter.toLowerCase();
     return matchesSearch && matchesCategory;
   });
-
-  const currentArticle = selectedArticle ? articles.find(a => a.id === selectedArticle) : null;
-  const previousArticle = getPreviousArticle();
-  const nextArticle = getNextArticle();
 
   return (
     <div className="min-h-screen bg-background">
@@ -241,26 +188,12 @@ export default function App() {
                 <ArticleCard
                   key={article.id}
                   article={article}
-                  onReadMore={handleReadMore}
+                  href={`/articles/${article.slug}`}
                   onBookmark={handleBookmark}
                 />
               ))}
             </div>
           </div>
-        )}
-
-        {currentView === "article-detail" && currentArticle && (
-          <ArticleDetail
-            article={currentArticle}
-            isAuthenticated={isAuthenticated}
-            onBack={() => setCurrentView("articles")}
-            onPrevious={handlePreviousArticle}
-            onNext={handleNextArticle}
-            hasPrevious={!!previousArticle}
-            hasNext={!!nextArticle}
-            previousTitle={previousArticle?.title}
-            nextTitle={nextArticle?.title}
-          />
         )}
 
         {currentView === "notes" && (
@@ -306,7 +239,7 @@ export default function App() {
         <div className="flex items-center gap-6">
           <button 
             onClick={() => handleNavigate("articles")}
-            className={`text-sm ${currentView === "articles" || currentView === "article-detail" ? "text-primary font-medium" : "text-muted-foreground"}`}
+            className={`text-sm ${currentView === "articles" ? "text-primary font-medium" : "text-muted-foreground"}`}
           >
             Articles
           </button>
