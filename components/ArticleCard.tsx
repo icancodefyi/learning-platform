@@ -1,11 +1,14 @@
+"use client"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Calendar, MessageCircle, BookOpen } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import Link from "next/link";
 
 interface Article {
   id: string;
+  slug: string;
   title: string;
   excerpt: string;
   category: string;
@@ -20,11 +23,12 @@ interface Article {
 
 interface ArticleCardProps {
   article: Article;
-  onReadMore: (articleId: string) => void;
-  onBookmark: (articleId: string) => void;
+  href?: string;
+  onReadMore?: (articleId: string) => void;
+  onBookmark?: (articleId: string) => void;
 }
 
-export function ArticleCard({ article, onReadMore, onBookmark }: ArticleCardProps) {
+export function ArticleCard({ article, href, onReadMore, onBookmark }: ArticleCardProps) {
   return (
     <Card className="h-full flex flex-col">
       {article.image && (
@@ -85,18 +89,26 @@ export function ArticleCard({ article, onReadMore, onBookmark }: ArticleCardProp
             <MessageCircle className="size-4" />
             {article.commentCount}
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => onBookmark(article.id)}
-            className={article.isBookmarked ? "text-primary" : ""}
-          >
-            <BookOpen className="size-4" />
-          </Button>
+          {onBookmark && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => onBookmark(article.id)}
+              className={article.isBookmarked ? "text-primary" : ""}
+            >
+              <BookOpen className="size-4" />
+            </Button>
+          )}
         </div>
-        <Button onClick={() => onReadMore(article.id)} size="sm">
-          Read More
-        </Button>
+        {href ? (
+          <Button asChild size="sm">
+            <Link href={href}>Read More</Link>
+          </Button>
+        ) : (
+          <Button onClick={() => onReadMore?.(article.id)} size="sm">
+            Read More
+          </Button>
+        )}
       </CardFooter>
     </Card>
   );

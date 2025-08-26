@@ -12,6 +12,7 @@ import { useState } from "react";
 
 interface Article {
   id: string;
+  slug: string;
   title: string;
   content: string;
   category: string;
@@ -34,8 +35,8 @@ interface Comment {
 
 interface ArticleDetailProps {
   article: Article;
-  isAuthenticated: boolean;
-  onBack: () => void;
+  isAuthenticated?: boolean;
+  onBack?: () => void;
   onPrevious?: () => void;
   onNext?: () => void;
   hasPrevious?: boolean;
@@ -46,7 +47,7 @@ interface ArticleDetailProps {
 
 export function ArticleDetail({ 
   article, 
-  isAuthenticated, 
+  isAuthenticated = false, 
   onBack, 
   onPrevious, 
   onNext, 
@@ -74,33 +75,35 @@ export function ArticleDetail({
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" onClick={onBack}>
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Articles
+      {onBack && (
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" onClick={onBack}>
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back to Articles
+            </Button>
+            
+            {hasPrevious && onPrevious && (
+              <Button variant="outline" size="sm" onClick={onPrevious} title={`Previous: ${previousTitle}`}>
+                <ChevronLeft className="h-4 w-4" />
+                <span className="hidden sm:inline ml-1">Previous</span>
+              </Button>
+            )}
+            
+            {hasNext && onNext && (
+              <Button variant="outline" size="sm" onClick={onNext} title={`Next: ${nextTitle}`}>
+                <span className="hidden sm:inline mr-1">Next</span>
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            )}
+          </div>
+          
+          <Button variant="outline" size="sm">
+            <Share2 className="mr-2 h-4 w-4" />
+            Share
           </Button>
-          
-          {hasPrevious && (
-            <Button variant="outline" size="sm" onClick={onPrevious} title={`Previous: ${previousTitle}`}>
-              <ChevronLeft className="h-4 w-4" />
-              <span className="hidden sm:inline ml-1">Previous</span>
-            </Button>
-          )}
-          
-          {hasNext && (
-            <Button variant="outline" size="sm" onClick={onNext} title={`Next: ${nextTitle}`}>
-              <span className="hidden sm:inline mr-1">Next</span>
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-          )}
         </div>
-        
-        <Button variant="outline" size="sm">
-          <Share2 className="mr-2 h-4 w-4" />
-          Share
-        </Button>
-      </div>
+      )}
 
       <Card>
         <CardHeader>
