@@ -43,11 +43,10 @@ export function NotesSection({
   notes, 
   isAuthenticated, 
   onAddNote, 
-  onEditNote, 
   onDeleteNote 
 }: NotesSectionProps) {
   const [isAdding, setIsAdding] = useState(false);
-  const [editingId, setEditingId] = useState<string | null>(null);
+  const [, setEditingId] = useState<string | null>(null);
   const [newNote, setNewNote] = useState({
     title: "",
     content: "",

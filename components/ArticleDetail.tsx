@@ -6,7 +6,7 @@ import { Textarea } from "./ui/textarea";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Separator } from "./ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
-import { Calendar, MessageCircle, BookOpen, ArrowLeft, Share2, ChevronLeft, ChevronRight } from "lucide-react";
+import { Calendar, MessageCircle, ArrowLeft, Share2, ChevronLeft, ChevronRight } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { useState } from "react";
 

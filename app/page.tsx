@@ -8,7 +8,7 @@ import { ProfilePage } from "@/components/ProfilePage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Search, Filter } from "lucide-react";
+import { Search } from "lucide-react";
 import mockArticles from "@/data/articles";
 
 
@@ -71,6 +71,18 @@ interface User {
   avatar?: string;
 }
 
+interface Note {
+  id: string;
+  title: string;
+  content: string;
+  category: string;
+  subject?: string;
+  paper?: string;
+  topic?: string;
+  isUserGenerated: boolean;
+  lastModified: string;
+}
+
 export default function App() {
   const [currentView, setCurrentView] = useState<"articles" | "notes" | "profile">("articles");
   const [isAuthenticated, setIsAuthenticated] = useState(true);
@@ -80,7 +92,7 @@ export default function App() {
   });
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [articles, setArticles] = useState(mockArticles);
-  const [notes, setNotes] = useState(mockNotes);
+  const [notes, setNotes] = useState<Note[]>(mockNotes);
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
 
@@ -107,18 +119,31 @@ export default function App() {
     ));
   };
 
-  const handleAddNote = (note: any) => {
-    const newNote = {
+  const handleAddNote = (note: Omit<Note, 'id' | 'lastModified'>) => {
+    const newNote: Note = {
       ...note,
       id: Date.now().toString(),
-      lastModified: new Date().toLocaleDateString()
+      lastModified: new Date().toLocaleDateString(),
+      subject: note.subject ?? "",
+      paper: note.paper ?? "",
+      topic: note.topic ?? "",
+      isUserGenerated: true,
     };
     setNotes([...notes, newNote]);
   };
 
-  const handleEditNote = (id: string, updatedNote: any) => {
+  const handleEditNote = (id: string, updatedNote: Partial<Note>) => {
     setNotes(notes.map(note =>
-      note.id === id ? { ...note, ...updatedNote, lastModified: new Date().toLocaleDateString() } : note
+      note.id === id
+        ? {
+            ...note,
+            ...updatedNote,
+            lastModified: new Date().toLocaleDateString(),
+            subject: updatedNote.subject ?? note.subject ?? "",
+            paper: updatedNote.paper ?? note.paper ?? "",
+            topic: updatedNote.topic ?? note.topic ?? "",
+          }
+        : note
     ));
   };
 
